@@ -1,0 +1,204 @@
+body {
+  margin: 0;
+  font-family: 'Prompt', 'Inter', 'Segoe UI', sans-serif;
+  background: #f5f3ef;
+  color: #333;
+}
+
+header {
+  background: #2c1a10;
+  padding: 15px 50px;
+}
+
+  :root{
+    --bg:#0b0d11;
+    --panel:#111316;
+    --muted:#99a0a6;
+    --text:#e6edf3;
+    --accent:#7289da; /* Discord blurple */
+    --glass: rgba(255,255,255,0.03);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body {
+    margin: 0;
+    font-family: 'Prompt', 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    background: linear-gradient(180deg,#050607 0%, #0b0d11 100%);
+    color: var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  header{
+    background: transparent;
+    padding: 14px 28px;
+  }
+
+  nav{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  nav h1{font-size:20px;color:var(--text);margin:0}
+
+  nav ul{display:flex;gap:10px;list-style:none;padding:0;margin:0}
+  nav ul li a{
+    display:inline-block;
+    padding:8px 12px;
+    border-radius:6px;
+    color:var(--muted);
+    text-decoration:none;
+    transition:all .15s ease;
+  }
+  nav ul li a:hover{background:var(--glass);color:var(--text)}
+
+  .sticky{backdrop-filter:blur(6px);background:rgba(11,13,17,0.55);box-shadow:0 2px 10px rgba(0,0,0,0.6)}
+
+  .hero{
+    min-height:70vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px 24px;
+    background: linear-gradient(180deg, rgba(114,137,218,0.06) 0%, rgba(0,0,0,0) 60%);
+  }
+
+  .hero .card{
+    width:100%;max-width:980px;padding:48px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+
+  .hero h2{margin:0;color:var(--text);font-size:36px;}
+  .hero p{margin:0;color:var(--muted);font-size:16px}
+
+  /* Hero text appear animation */
+  .hero h2,.hero p{
+    opacity:0;
+    transform:translateY(8px);
+    animation:heroIn .8s cubic-bezier(.2,.9,.2,1) forwards;
+  }
+  .hero h2{animation-delay:.18s}
+  .hero p{animation-delay:.48s}
+
+  @keyframes heroIn{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hero h2,.hero p{animation:none;opacity:1;transform:none}
+  }
+
+  .btn{
+    display:inline-block;padding:10px 14px;border-radius:8px;background:var(--accent);color:white;text-decoration:none;font-weight:600;border:none;cursor:pointer;box-shadow:0 6px 18px rgba(114,137,218,0.12);
+  }
+
+  /* Utility/layout */
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* Footer / small screens */
+  @media (max-width:720px){
+    .hero .card{padding:28px}
+    .hero h2{font-size:26px}
+    nav{padding:0}
+  }
+
+  /* Note: background image optional — keep path images/coffee-bg.jpg if provided */
+  .hero-bg{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    opacity:0.18;
+    background-size:120% 120%;
+    background-position: left center;
+    background-repeat:no-repeat;
+    will-change: background-position;
+    animation: pan 20s linear infinite;
+  }
+
+  @keyframes pan{
+    0%{background-position:left center}
+    50%{background-position:right center}
+    100%{background-position:left center}
+  }
+
+  .muted{color:var(--muted)}
+
+  /* Menu page cards (dark theme) */
+  .menu-container.container{max-width:1100px;margin:60px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}
+  .menu-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:32px 22px;text-align:center;box-shadow:0 12px 30px rgba(2,6,23,0.6);transition:transform .24s ease,box-shadow .24s ease;border:1px solid rgba(255,255,255,0.03)}
+  .menu-card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,6,23,0.7)}
+  .menu-card img{
+    width:100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius:10px;
+    margin-bottom:12px;
+    max-height:800px;
+  }
+  @media (min-width:900px){
+    .menu-card img{ max-height:800px }
+  }
+  .menu-card h2{margin-bottom:12px;color:var(--text);font-size:1.3rem}
+  .menu-card p{font-size:0.95rem;color:var(--muted);margin-bottom:18px}
+  .menu-card a{display:inline-block;text-decoration:none;padding:10px 22px;border-radius:30px;background:var(--accent);color:#fff;font-weight:600}
+  .menu-card a:hover{filter:brightness(.95)}
+
+  header{padding:18px 28px}
+  header h1{margin:0;color:var(--text);font-size:22px}
+  header p{margin:6px 0 0;color:var(--muted)}
+
+  /* --- Page-specific (light) styles for coffee pages --- */
+  body.page-body{
+    margin:0;
+    padding:0;
+    font-family: 'Prompt', sans-serif;
+    background-color: #f5f3ef;
+    color: #3b2f2f;
+    line-height:1.8;
+  }
+
+  .page{
+    max-width:900px;
+    margin:60px auto;
+    background:#ffffff;
+    padding:60px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    border-radius:12px;
+  }
+
+  .page h1{ text-align:center; font-size:2.4rem; margin-bottom:10px; color:#6f4e37 }
+  .page h2{ font-size:1.6rem; margin-top:40px; color:#5a3e2b }
+  .page p{ font-size:1.05rem; margin-top:15px; text-indent:2em }
+
+  .coffee-image{ margin:40px 0; text-align:center }
+  .coffee-image img{ max-width:100%; border-radius:10px }
+  .caption{ font-size:0.9rem; color:#777; margin-top:8px }
+
+  /* --- Discord-style overrides for coffee page --- */
+  body.page-body.page-dark{
+    background: linear-gradient(180deg,#050607 0%, #0b0d11 100%);
+    color: var(--text);
+  }
+
+  .page-dark .page{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    color: var(--text);
+  }
+
+  .page-dark .page h1{ color: var(--text) }
+  .page-dark .page h2{ color: var(--muted) }
+  .page-dark .page p{ color: var(--muted) }
+  .page-dark .caption{ color: var(--muted) }
+
+
+  /* When viewing a standalone page (page-body), hide the site-wide hero-bg
+    so no dark fixed background overlays appear under the content. */
+  body.page-body .hero-bg{display:none !important}
+
+  /* Ensure the .page container doesn't leave visible dark bands at bottom */
+  body.page-body .page{min-height:calc(100vh - 80px)}
+
